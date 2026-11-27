@@ -1,0 +1,602 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>සිතියම් කෙටි ක්‍රම</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: chart-paper hero with a faint graticule, a sticky tab bar, then study cards in a responsive grid.
+   Quiet teal for structure; the amber mnemonic box is the one loud element. */
+:root{
+  --bg:#EBF1F2; --surface:#F7FAFA; --ink:#102A31; --muted:#486168; --line:#C5D3D6; --grid:#D7E3E5;
+  --sea:#0A6A75; --sea-ink:#064A53; --sea-soft:#D3E8EA; --on-sea:#FFFFFF;
+  --note-bg:#FFEFCB; --note-ink:#3B2A08; --note-label:#8A4A00;
+  --ok:#17693F; --ok-bg:#DDF1E5; --bad:#A92F1B; --bad-bg:#F9E0DA;
+  --f-display:'Abhaya Libre','Noto Serif Sinhala',Georgia,serif;
+  --f-body:'Noto Sans Sinhala','Iskoola Pota',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1B20; --surface:#12272E; --ink:#E4EFF1; --muted:#9AB3B9; --line:#264249; --grid:#15303A;
+    --sea:#5CC8D3; --sea-ink:#8EDDE5; --sea-soft:#17414A; --on-sea:#062A30;
+    --note-bg:#35270F; --note-ink:#F6E4C0; --note-label:#F0B45A;
+    --ok:#7FDCA6; --ok-bg:#15392A; --bad:#FF9C86; --bad-bg:#43211B;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1B20; --surface:#12272E; --ink:#E4EFF1; --muted:#9AB3B9; --line:#264249; --grid:#15303A;
+  --sea:#5CC8D3; --sea-ink:#8EDDE5; --sea-soft:#17414A; --on-sea:#062A30;
+  --note-bg:#35270F; --note-ink:#F6E4C0; --note-label:#F0B45A;
+  --ok:#7FDCA6; --ok-bg:#15392A; --bad:#FF9C86; --bad-bg:#43211B;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:400 1rem/1.75 var(--f-body);
+  padding-block:0 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:1120px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.hero{position:relative;padding:44px 0 30px;border-bottom:1px solid var(--line);isolation:isolate}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:34px 34px;
+  -webkit-mask-image:linear-gradient(100deg,transparent 15%,#000 95%);
+  mask-image:linear-gradient(100deg,transparent 15%,#000 95%);
+}
+.eyebrow-top{margin:0 0 4px;color:var(--sea-ink);font-weight:600;font-size:.95rem}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:34em;color:var(--muted);font-size:1.05rem}
+.meta{margin:14px 0 0;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{padding:12px 16px;text-decoration:none;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{color:var(--sea-ink);border-bottom-color:var(--sea)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:18px 0 4px}
+.search{flex:1 1 240px;min-width:0;display:flex;gap:8px}
+.search input{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.search input::placeholder{color:var(--muted)}
+.btn{font:inherit;font-weight:600;font-size:.92rem;line-height:1.5;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--sea)}
+.btn[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--on-sea)}
+.progress{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.meter{width:110px;height:6px;border-radius:3px;background:var(--sea-soft);overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:var(--sea)}
+.hint{flex-basis:100%;margin:0;font-size:.9rem;color:var(--sea-ink)}
+
+.jumps{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+.jump{font:inherit;font-size:.92rem;color:var(--sea-ink);background:var(--sea-soft);border:0;border-radius:999px;padding:3px 14px;cursor:pointer}
+.jump:hover{text-decoration:underline}
+
+.sec{padding-top:36px;scroll-margin-top:64px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin-bottom:16px}
+.sec h2{font-family:var(--f-display);font-weight:800;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.25;margin:0;text-wrap:balance}
+.kinds{color:var(--muted);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.done{border-color:var(--sea)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card h3{margin:0;font-size:1.1rem;line-height:1.55;font-weight:600;text-wrap:balance;min-width:0}
+.eyebrow{margin:0;font-size:.8rem;color:var(--muted);line-height:1.5}
+.learn{display:flex;align-items:center;gap:6px;flex:none;font-size:.85rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+.learn input{width:18px;height:18px;margin:0;accent-color:var(--sea)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.list li{display:flex;gap:10px;align-items:baseline;min-width:0}
+.n{flex:none;width:1.7em;text-align:right;font-weight:600;font-size:.9rem;color:var(--sea);font-variant-numeric:tabular-nums}
+.place{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:default;min-width:0;overflow-wrap:anywhere}
+.extra{display:grid;gap:6px}
+.extra-label{font-size:.82rem;color:var(--muted)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips .place{padding:1px 12px;border:1px solid var(--line);border-radius:999px;font-size:.93rem}
+.hide .place{cursor:pointer}
+.hide .place:not(.show){color:transparent;background:var(--sea-soft);border-radius:4px;user-select:none}
+.hide .place:not(.show) mark{background:none;color:transparent}
+.hide .chips .place:not(.show){border-color:var(--sea-soft);border-radius:999px}
+.mnemonic{background:var(--note-bg);color:var(--note-ink);border-radius:8px;padding:10px 14px 12px}
+.mn-label{display:block;font-size:.78rem;font-weight:700;color:var(--note-label)}
+.mnemonic p{margin:0;white-space:pre-line;font-weight:500}
+mark{background:var(--note-bg);color:var(--note-ink);border-radius:2px;padding:0 2px}
+.empty{padding:40px 0;color:var(--muted)}
+
+.quiz{max-width:640px;padding-top:28px;display:grid;gap:18px}
+.scopes{display:flex;flex-wrap:wrap;gap:8px}
+.score{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+.q-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:14px}
+.q-prompt{margin:0;color:var(--muted);font-size:.95rem}
+.q-place{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.3;overflow-wrap:anywhere}
+.opts{display:grid;gap:8px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;min-width:0}
+.opt:hover:not(:disabled){border-color:var(--sea)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt .lbl{font-weight:600}
+.opt .sub{font-size:.82rem;color:var(--muted)}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok)}
+.opt.ok .lbl{color:var(--ok)}
+.opt.no{background:var(--bad-bg);border-color:var(--bad)}
+.opt.no .lbl{color:var(--bad)}
+.fb{display:grid;gap:10px;font-size:.97rem}
+.fb strong{font-weight:700}
+.fb .full{color:var(--muted);margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.map-btn{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;background:none;cursor:zoom-in;overflow:hidden}
+.map-btn img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;background:#fff}
+.hide .map-btn:not(.show) img{filter:blur(18px)}
+.hide .map-btn:not(.show)::after{content:"ඔබා පෙන්වන්න";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:2px 14px;border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid var(--line);white-space:nowrap;font-size:.9rem}
+.lb{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(16px,env(safe-area-inset-right,0px))}
+.lb-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.lb-cap{margin:0;flex:1 1 200px;min-width:0;font-weight:600}
+.lb-count{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.lb-scroll{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.lb-scroll img{display:block;margin:0 auto;max-width:100%;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);cursor:zoom-in}
+.lb.zoom .lb-scroll img{max-width:none;max-height:none;cursor:zoom-out}
+.lb-nav{display:flex;justify-content:space-between;gap:10px}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer p{margin:0}
+@media (prefers-reduced-motion:no-preference){
+  .card{transition:border-color .15s}
+}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow-top">ලෝක සිතියම · ලංකා සිතියම</p>
+    <h1>සිතියම් කෙටි ක්‍රම</h1>
+    <p class="lede">ස්ථාන මතක තබාගන්නා කෙටි ක්‍රම, නම් සඟවා පරීක්ෂා කිරීමේ ක්‍රමය සහ ප්‍රශ්නාවලිය.</p>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <div class="bar" id="bar">
+    <nav class="tabs" aria-label="කොටස්">
+      <a href="#world" id="t-world">ලෝක සිතියම</a>
+      <a href="#lanka" id="t-lanka">ලංකා සිතියම</a>
+      <a href="#quiz" id="t-quiz">ප්‍රශ්නාවලිය</a>
+    </nav>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">
+      <label class="sr" for="q">ස්ථානයක් සොයන්න</label>
+      <input id="q" type="search" placeholder="ස්ථානයක් හෝ කෙටි ක්‍රමයක් සොයන්න" autocomplete="off">
+      <button type="button" class="btn" id="clear" hidden>මකන්න</button>
+    </div>
+    <button type="button" class="btn" id="hide-toggle" aria-pressed="false">නම් සඟවා පරීක්ෂා කරන්න</button>
+    <div class="progress"><span>මතකයි</span><span class="meter" aria-hidden="true"><span id="meter-fill"></span></span><span id="pcount">0 / 0</span></div>
+    <p class="hint" id="hint" hidden>නම් සැඟවී ඇත. කෙටි ක්‍රමය බලා මතක් කරගෙන, නමක් මත ඔබා පෙන්වන්න.</p>
+  </div>
+
+  <main id="app"></main>
+
+  <footer>
+    <p>ස්ථාන හා කෙටි ක්‍රම: ෂෙහාන් බණ්ඩාර, ලෝක සිතියම් හා ලංකා සිතියම් (කර්තෘ ප්‍රකාශනයකි).</p>
+  </footer>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-cap">
+  <div class="lb-top">
+    <p class="lb-cap" id="lb-cap"></p>
+    <span class="lb-count" id="lb-count"></span>
+    <button type="button" class="btn" id="lb-zoom" aria-pressed="false">විශාල කරන්න</button>
+    <button type="button" class="btn" id="lb-close">වසන්න</button>
+  </div>
+  <div class="lb-scroll" id="lb-scroll"><img id="lb-img" alt=""></div>
+  <div class="lb-nav">
+    <button type="button" class="btn" id="lb-prev">‹ කලින්</button>
+    <button type="button" class="btn" id="lb-next">ඊළඟ ›</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var DATA = {
+    world: { title:'ලෝක සිතියම', sections:[
+      { id:'europe', title:'යුරෝපය', kinds:'රටවල් · මුහුදු · නගර · දූපත්', groups:[
+        { id:'e1', title:'රටවල් (පෘතුගාලය – ජර්මනිය)', items:['පෘතුගාලය','ස්පාඤ්ඤය','ප්‍රංශය','බෙල්ජියම','ඕලන්දය / නෙදර්ලන්තය','ජර්මනිය'],
+          note:'පෘතු ලගට ස්\nඊලගට ප්‍රං\nචූටි එක බෙල්ජියම\nඑයා උඩ ඕලන්දෙ\nඑහා පැත්තෙ ජර්මනිය' },
+        { id:'e2', title:'රටවල් (ඉතාලිය – එංගලන්තය)', items:['ඉතාලිය','ග්‍රීසිය','තුර්කිය','එංගලන්තය (මහා බ්‍රිතාන්‍ය)'],
+          note:'සපත්තුව ඉතාලිය\nඑයා ලග ග්‍රීසිය\nඑහා පැත්තේ තුර්කිය\nතනිව ඉන්නේ එංගලන්තය' },
+        { id:'e3', title:'මුහුදු', items:['මධ්‍යධරණී මුහුද','කළු මුහුද','කැස්පියන් මුහුද','ඒරල් මුහුද','බෝල්ටික් මුහුද','උතුරු මුහුද'],
+          note:'පෘතුට යටින් මධ්‍ය තිබේ\nසබ්මැරීනෙ කළු මුහුදයි\nකැන්ගරුවා කැස්පියන්ලු\nඋගෙ පැටියා එරල්මුහුද\nඋඩින් ඉන්නෙ බෝලෙ ගත්ත උතුරු මුහුද' },
+        { id:'e4', title:'නගර (බටහිර යුරෝපය)', items:['ලිස්බන්','කේඩිස්','පැරිස්','ලන්ඩන්','බර්ලින්'],
+          note:'පෘතු ලිස්බන්\nස් කේඩිස්\nප්‍රංශ පැරිස්\nඋඩ ලන්ඩන්\nජ බර්ලින්' },
+        { id:'e5', title:'නගර (ඉතාලිය)', items:['වැනීසිය','ෆ්ලෝරන්ස්','ජිනෝවා','රෝමය / වතිකානුව'],
+          note:'ඉතාලියේ දකුණෙ වැනිස්\nමැද ෆ්ලෝරන්ස්\nවම් පැත්තේ ජිනෝවාව\nයටින් අත්තේ රෝමයයි' },
+        { id:'e6', title:'නගර (ග්‍රීසිය හා තුර්කිය)', items:['ඇතන්ස්','කොන්ස්තන්තිනෝපලය'] }
+      ]},
+      { id:'middle-east', title:'මැදපෙරදිග හෙවත් අරාබිය', kinds:'ඇළ · බොක්කු · මුහුදු · ස්ථාන', groups:[
+        { id:'m1', title:'අරාබිය හා සූවස් ඇළ', items:['අරාබිය','සූවස් ඇළ'],
+          note:'ලොකු සපත්තු අරාබියේ\nමධ්‍ය රතුවා එකතුකලේ සූවස් ඇළ' },
+        { id:'m2', title:'රතු මුහුද හා ඒඩින්', items:['ඇලෙක්සැන්ඩ්‍රියාව','රතු මුහුද','මක්කම','ඒඩින්','ඒඩින් බොක්ක'],
+          note:'ඇලන් රතු මකරා එද්දි\nඒඩින් බොක්කට වැටිලා' },
+        { id:'m3', title:'පර්සියන් බොක්ක හා අරාබි මුහුද', items:['පර්සියන් බොක්ක','අරාබි මුහුද'] }
+      ]},
+      { id:'india', title:'ඉන්දියාව', kinds:'ස්ථාන · ගංගා · සමුද්‍රසන්ධි', groups:[
+        { id:'i1', title:'බටහිර වෙරළ', items:['භාරුච්ච','සුප්පාරක','බොම්බායි','ගෝව','කැලිකට්'],
+          note:'භාරු සුපිරි බෝල ගෝව කෑවා' },
+        { id:'i2', title:'නැගෙනහිර වෙරළ හා සමුද්‍රසන්ධි', items:['මදුරාසි (චෙන්නායි)','කරිකාල්','කල්කටා (ත්‍රාමුලිත්ත)','චන්ද්‍රනගර්','බෙංගාල බොක්ක','පෝක් සමුද්‍රසන්ධිය'],
+          note:'මල්ලි කවුද කල්කටා චන්ඩියාගෙ\nබෙල්ල පොඩි කලේ' }
+      ]},
+      { id:'southeast-asia', title:'අග්නිදිග ආසියාව', kinds:'රටවල් · ස්ථාන · දූපත් · සමුද්‍රසන්ධි', groups:[
+        { id:'s1', title:'දූපත් (සුමාත්‍රා – ඇම්බොයිනා)', items:['සුමාත්‍රා','ජාවා','කුළුබඩු දූපත්','ඇම්බොයිනා දූපත'] },
+        { id:'s2', title:'දූපත් (පිලිපීනය – ජපානය)', items:['පිලිපීන දූපත්','තායිවානය','කොරියන් අර්ධද්වීපය','ජපන් දූපත්'] },
+        { id:'s3', title:'නගර හා සමුද්‍රසන්ධි', items:['මලක්කා සමුද්‍රසන්ධිය','සිංගප්පූරුව','බතාවිය','මැණිලා','තායිපෙ','නාගසාකි','හිරෝෂිමා','ටෝකියෝ'] }
+      ]}
+    ]},
+    lanka: { title:'ලංකා සිතියම', sections:[
+      { id:'west', title:'බටහිර ගංගා හා ස්ථාන', kinds:'ගංගා හා ඒවා ආශ්‍රිත ස්ථාන', groups:[
+        { id:'l1', title:'බටහිර ගංගා', items:['මල්වතු ඔය','මෝදර ගම් ආරු','කලා ඔය','මී ඔය','දැදුරු ඔය','මහ ඔය','කැළණි ගඟ','කළු ගඟ','ගිං ගඟ','නිල්වලා ගඟ'],
+          note:'මල්ලිකයි මොනිකයි\nකමලයි මී මල් දැක\nමාලන් කැටුව කඩාගෙන\nගියේ නිමල්ටය.....' },
+        { id:'l2', title:'මල්වතු ඔය', items:['යෝධ වැව','උපතිස්ස ගාම','මහකනදරා වැව','අනුරාධපුරය','තිසා වැව','නුවර වැව','නාච්චදූව වැව','මිහින්තලය'],
+          extra:['මන්නාරම් දූපත','මන්නාරම','මාතොට','මහාතිත්ථ','තිරුකේතීශ්වරම් කෝවිල'] },
+        { id:'l3', title:'කලා ඔය', items:['පොම්පරිප්පු','රාජාංගනය ජලාශ්‍රය','කලා වැව','ඉබ්බන්කටුව'],
+          note:'පොඩ්ඩක් රකින්න කළා\nවැවේ ඉබ්බ' },
+        { id:'l4', title:'දැදුරු ඔය', items:['හලාවත (සල්වතොට)','යාපහුව','කුරුණෑගල','මාතලේ','පඬුවස්නුවර','දඹදෙණිය'],
+          note:'හාල යන්න කුරු මාමා පඬු\nදඹදෙණි' },
+        { id:'l5', title:'කැළණි ගඟ', items:['කැළණිය','කොළඹ','මල්වාන','කෝට්ටේ','සීතාවක'],
+          note:'කෑ කො මා කෝ සී' },
+        { id:'l6', title:'කළු ගඟ', items:['කළුතර (කාලතිත්ථ)','රයිගම','පාහියංගල'],
+          note:'කළුවර රාත්‍රිය පාළුයි' },
+        { id:'l7', title:'ගිං ගඟ', items:['ගාල්ල'] },
+        { id:'l8', title:'නිල්වලා ගඟ', items:['මාතර','දෙවුන්දර'] },
+        { id:'l9', title:'බටහිර වෙරළ', items:['කල්පිටිය','පුත්තලම','මීගමුව'] }
+      ]},
+      { id:'east', title:'නැගෙනහිර ගංගා හා ස්ථාන', kinds:'ගංගා හා ඒවා ආශ්‍රිත ස්ථාන', groups:[
+        { id:'l10', title:'නැගෙනහිර ගංගා', items:['වළවේ ගඟ','කිරිඳි ඔය','මැණික් ගඟ','කුඹුක්කන් ඔය','ගල් ඔය','මාදුරු ඔය','මහවැලි ගඟ','යාන් ඔය','මා ඔය','කණගරායන් ආරු'],
+          extraLabel:'තවත් ගංගා', extra:['මලල ඔය','අඹන් ගඟ'],
+          note:'වළි කිකිළී මැදින් කුකුළාගේ\nගමන මනහර මනමාල යැයි\nකතන්දරයක් පවතී....' },
+        { id:'l11', title:'වළවේ ගඟ', items:['සමනළ වැව','උඩවලව ජලාශ්‍රය','රංචාමඩම','ගොඩවාය'], extra:['චන්ද්‍රිකා වැව'],
+          note:'සමනලයා උඩ රංචුව ගොඩ' },
+        { id:'l12', title:'කිරිඳි ඔය', items:['බූන්දල','මාගම'], extra:['ලුණුගම් වෙහෙර ජලාශ්‍රය'],
+          note:'බූන්දලයගේ මල්ලි' },
+        { id:'l13', title:'මැණික් ගඟ', items:['සිතුල්පව්ව','කතරගම (කාචරගාම)','මිනිහාගල්කන්ද'],
+          note:'සිතු කතරට මිනිහා' },
+        { id:'l14', title:'ගල් ඔය', items:['දීඝවාපිය','ගල් ඔය ජලාශ්‍රය (සේනානායක සමුද්‍රය)'] },
+        { id:'l15', title:'මාදුරු ඔය', items:['මඩකලපුව','මාදුරු ඔය ජලාශ්‍රය'] }
+      ]},
+      { id:'mahaweli', title:'මහවැලි ගඟේ ස්ථාන', kinds:'වැව් · ජලාශ්‍ර · අමුණු · රාජධානි · වරායන් · වෙනත්', groups:[
+        { id:'w1', title:'වැව්', items:['කන්තලේ වැව','කවුඩුල්ල වැව','මින්නේරිය වැව','පරාක්‍රම සමුද්‍රය','සොරබොර වැව'],
+          note:'කන්ත කවුද මිනිහෝ පරාක්‍රම සොරා' },
+        { id:'w2', title:'ජලාශ්‍ර', items:['රන්ටැඹේ','රන්දෙණිගල','වික්ටෝරියා','පොල්ගොල්ල වේල්ල','කොත්මලේ ජලාශ්‍රය'],
+          note:'රත්තරන් රනේ විකුණපු පොල් කෝ' },
+        { id:'w3', title:'අමුණු', items:['ඇළහැර අමුණ','මිනිපේ අමුණ'] },
+        { id:'w4', title:'රාජධානි', items:['පොළොන්නරුව','මහනුවර (සෙංකඩගල)','ගම්පොල'] },
+        { id:'w5', title:'වරායන් හා බලකොටු', items:['ත්‍රිකුණාමලය (ගෝකණ්ණ)','ලංකා පටුන'],
+          extraLabel:'ත්‍රිකුණාමලයේ', extra:['ෆ්‍රෙඩ්රික් කොටුව','කෝණේශ්වරම් කෝවිල'] },
+        { id:'w6', title:'වෙනත් ස්ථාන', items:['සේරුවාවිල','මහියංගනය','බලන','ගන්නෝරුව','හෝටන්තැන්න'] }
+      ]},
+      { id:'yan', title:'යාන් ඔය හා පදවිය', kinds:'යාන් ඔය · පදවිය වැව', groups:[
+        { id:'y1', title:'යාන් ඔය', items:['පල්ලවංක','හුරුළු වැව','සීගිරිය'], extra:['පොතාන','අලිගල','පිදුරංගල'] },
+        { id:'y2', title:'පදවිය වැව', items:['පදවිය වැව'] }
+      ]},
+      { id:'north', title:'උතුර, දූපත් හා වරායන්', kinds:'දූපත් · වරායන් · ස්ථාන', groups:[
+        { id:'n1', title:'උතුරු දූපත්', items:['ඩෙල්ෆ් දූපත','කයිට්ස් දූපත'], extra:['කච්චතිව්','ඌරා තොට (සූකර තිත්ථ)'] },
+        { id:'n2', title:'උතුරේ වරායන්', items:['දඹකොළ පටුන','පේදුරුතුඩුව','අලිමංකඩ'] },
+        { id:'n3', title:'උතුරේ ස්ථාන', items:['යාපනය','කදුරුගොඩ (කන්තරෝඩෛ)','නල්ලූර්'], extra:['වල්ලිපුරම්'] },
+        { id:'n4', title:'උතුරේ තවත් ස්ථාන', items:['ඉරණමඩු වැව','ඉරණමඩුව','මුලතිව්'] }
+      ]}
+    ]}
+  };
+
+  var TABS = ['world','lanka','quiz'];
+  var MAPS = {
+    w03:{f:'w03.jpg',w:1237,h:845,cap:'යුරෝපයේ රටවල්'},
+    w04:{f:'w04.jpg',w:1225,h:845,cap:'යුරෝපයේ මුහුදු'},
+    w05:{f:'w05.jpg',w:1207,h:889,cap:'යුරෝපයේ නගර'},
+    w06:{f:'w06.jpg',w:1254,h:889,cap:'ඉතාලියේ නගර'},
+    w07:{f:'w07.jpg',w:1278,h:889,cap:'ඇතන්ස් හා කොන්ස්තන්තිනෝපලය'},
+    w08:{f:'w08.jpg',w:1297,h:853,cap:'යුරෝපය · රටවල් (සමාලෝචනය)'},
+    w09:{f:'w09.jpg',w:1297,h:853,cap:'යුරෝපය · මුහුදු (සමාලෝචනය)'},
+    w10:{f:'w10.jpg',w:1297,h:853,cap:'යුරෝපය · නගර (සමාලෝචනය)'},
+    w11:{f:'w11.jpg',w:1232,h:857,cap:'අරාබිය හා සූවස් ඇළ'},
+    w12:{f:'w12.jpg',w:1219,h:857,cap:'රතු මුහුද හා ඒඩින්'},
+    w13:{f:'w13.jpg',w:1268,h:857,cap:'පර්සියන් බොක්ක හා අරාබි මුහුද'},
+    w14:{f:'w14.jpg',w:1297,h:802,cap:'මැදපෙරදිග (සමාලෝචනය)'},
+    w15:{f:'w15.jpg',w:1276,h:766,cap:'ඉන්දියාවේ බටහිර වෙරළ'},
+    w16:{f:'w16.jpg',w:1272,h:766,cap:'ඉන්දියාවේ නැගෙනහිර වෙරළ'},
+    w17:{f:'w17.jpg',w:1297,h:850,cap:'ඉන්දියාව (සමාලෝචනය)'},
+    w18:{f:'w18.jpg',w:1231,h:818,cap:'අග්නිදිග ආසියාවේ දූපත් (1)'},
+    w19:{f:'w19.jpg',w:1243,h:818,cap:'අග්නිදිග ආසියාවේ දූපත් (2)'},
+    w20:{f:'w20.jpg',w:1227,h:811,cap:'අග්නිදිග ආසියාවේ නගර'},
+    w21:{f:'w21.jpg',w:1273,h:867,cap:'අග්නිදිග ආසියාව · දූපත් (සමාලෝචනය)'},
+    w22:{f:'w22.jpg',w:1231,h:867,cap:'අග්නිදිග ආසියාව · නගර (සමාලෝචනය)'},
+    l03:{f:'l03.jpg',w:914,h:1082,cap:'බටහිර ගංගා'},
+    l04:{f:'l04.jpg',w:858,h:1110,cap:'මල්වතු ඔය ආශ්‍රිත ස්ථාන'},
+    l05:{f:'l05.jpg',w:829,h:1110,cap:'කලා ඔය'},
+    l06:{f:'l06.jpg',w:829,h:1110,cap:'දැදුරු ඔය'},
+    l07:{f:'l07.jpg',w:821,h:1031,cap:'කැළණි ගඟ'},
+    l08:{f:'l08.jpg',w:828,h:1031,cap:'කළු ගඟ'},
+    l09:{f:'l09.jpg',w:831,h:1031,cap:'ගිං ගඟ'},
+    l10:{f:'l10.jpg',w:826,h:1031,cap:'නිල්වලා ගඟ'},
+    l11:{f:'l11.jpg',w:794,h:1024,cap:'බටහිර වෙරළ'},
+    l12:{f:'l12.jpg',w:918,h:1082,cap:'නැගෙනහිර ගංගා'},
+    l13:{f:'l13.jpg',w:794,h:1024,cap:'වළවේ ගඟ'},
+    l14:{f:'l14.jpg',w:876,h:1024,cap:'කිරිඳි ඔය'},
+    l15:{f:'l15.jpg',w:824,h:1024,cap:'මැණික් ගඟ'},
+    l16:{f:'l16.jpg',w:912,h:1024,cap:'ගල් ඔය'},
+    l17:{f:'l17.jpg',w:889,h:1024,cap:'මාදුරු ඔය'},
+    l19:{f:'l19.jpg',w:834,h:1037,cap:'මහවැලි ගඟ · වැව්'},
+    l20:{f:'l20.jpg',w:834,h:1037,cap:'මහවැලි ගඟ · ජලාශ්‍ර'},
+    l21:{f:'l21.jpg',w:702,h:1037,cap:'මහවැලි ගඟ · අමුණු'},
+    l22:{f:'l22.jpg',w:787,h:1037,cap:'මහවැලි ගඟ · රාජධානි'},
+    l23:{f:'l23.jpg',w:796,h:1037,cap:'මහවැලි ගඟ · වරායන් හා බලකොටු'},
+    l24:{f:'l24.jpg',w:808,h:1037,cap:'මහවැලි ගඟ · වෙනත් ස්ථාන'},
+    l25:{f:'l25.jpg',w:668,h:1025,cap:'යාන් ඔය'},
+    l26:{f:'l26.jpg',w:663,h:1025,cap:'පදවිය වැව'},
+    l27:{f:'l27.jpg',w:797,h:1203,cap:'උතුරු දූපත්'},
+    l28:{f:'l28.jpg',w:780,h:1111,cap:'උතුරේ වරායන්'},
+    l29:{f:'l29.jpg',w:806,h:1137,cap:'උතුරේ ස්ථාන'}
+  };
+  var MAPOF = {e1:'w03',e2:'w03',e3:'w04',e4:'w05',e5:'w06',e6:'w07',m1:'w11',m2:'w12',m3:'w13',i1:'w15',i2:'w16',s1:'w18',s2:'w19',s3:'w20',l1:'l03',l2:'l04',l3:'l05',l4:'l06',l5:'l07',l6:'l08',l7:'l09',l8:'l10',l9:'l11',l10:'l12',l11:'l13',l12:'l14',l13:'l15',l14:'l16',l15:'l17',w1:'l19',w2:'l20',w3:'l21',w4:'l22',w5:'l23',w6:'l24',y1:'l25',y2:'l26',n1:'l27',n2:'l28',n3:'l29',n4:'l29'};
+
+  DATA.world.sections.push({
+    id:'review', title:'සමාලෝචන සිතියම්', kinds:'සියලු ස්ථාන එකම සිතියමක', groups:[],
+    gallery:['w08','w09','w10','w14','w17','w21','w22'].map(function(id){ return { title:MAPS[id].cap, map:id }; })
+  });
+
+  function mapHTML(id){
+    var m = MAPS[id]; if (!m) return '';
+    return '<button type="button" class="map-btn" data-map="'+id+'" aria-label="සිතියම විශාල කරන්න: '+esc(m.cap)+'">' +
+      '<img src="maps/'+m.f+'" width="'+m.w+'" height="'+m.h+'" alt="'+esc(m.cap)+' සිතියම" loading="lazy"></button>';
+  }
+  function figHTML(f){
+    return '<article class="card"><h3>'+esc(f.title)+'</h3>'+mapHTML(f.map)+'</article>';
+  }
+
+  var lb = $('#lb'), lbImg = $('#lb-img'), lbCap = $('#lb-cap'), lbCount = $('#lb-count'), lbScroll = $('#lb-scroll'), lbZoom = $('#lb-zoom');
+  var lbList = [], lbIdx = 0, lbOpener = null;
+  function lbShow(i){
+    lbIdx = (i + lbList.length) % lbList.length;
+    var m = MAPS[lbList[lbIdx]];
+    lbImg.src = 'maps/' + m.f;
+    lbImg.alt = m.cap + ' සිතියම';
+    lbCap.textContent = m.cap;
+    lbCount.textContent = (lbIdx + 1) + ' / ' + lbList.length;
+    lb.classList.remove('zoom');
+    lbZoom.setAttribute('aria-pressed', 'false');
+    lbScroll.scrollTop = 0; lbScroll.scrollLeft = 0;
+  }
+  function openLB(btn){
+    var ids = [];
+    document.querySelectorAll('#app .map-btn').forEach(function(b){
+      var id = b.getAttribute('data-map');
+      if (ids.indexOf(id) < 0) ids.push(id);
+    });
+    lbList = ids; lbOpener = btn;
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    lbShow(ids.indexOf(btn.getAttribute('data-map')));
+    $('#lb-close').focus();
+  }
+  function closeLB(){
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    lbImg.removeAttribute('src');
+    if (lbOpener && document.body.contains(lbOpener)) lbOpener.focus();
+  }
+  function toggleZoom(){
+    var on = lb.classList.toggle('zoom');
+    lbZoom.setAttribute('aria-pressed', String(on));
+  }
+  $('#lb-close').addEventListener('click', closeLB);
+  $('#lb-prev').addEventListener('click', function(){ lbShow(lbIdx - 1); });
+  $('#lb-next').addEventListener('click', function(){ lbShow(lbIdx + 1); });
+  lbZoom.addEventListener('click', toggleZoom);
+  lbImg.addEventListener('click', toggleZoom);
+  document.addEventListener('keydown', function(e){
+    if (lb.hidden) return;
+    if (e.key === 'Escape'){ closeLB(); return; }
+    if (e.key === 'ArrowLeft'){ lbShow(lbIdx - 1); return; }
+    if (e.key === 'ArrowRight'){ lbShow(lbIdx + 1); return; }
+    if (e.key === 'Tab'){
+      var f = lb.querySelectorAll('button');
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+  var GROUPS = [];
+  ['world','lanka'].forEach(function(tab){
+    DATA[tab].sections.forEach(function(sec){
+      sec.groups.forEach(function(g){
+        var c = {}; for (var k in g) c[k] = g[k];
+        c.tab = tab; c.secId = sec.id; c.secTitle = sec.title;
+        GROUPS.push(c);
+      });
+    });
+  });
+
+  function $(s){ return document.querySelector(s); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function shuffle(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function placesOf(g){ return g.items.concat(g.extra || []); }
+  function hl(t, q){
+    if (!q) return esc(t);
+    var i = t.toLowerCase().indexOf(q.toLowerCase());
+    if (i < 0) return esc(t);
+    return esc(t.slice(0,i)) + '<mark>' + esc(t.slice(i, i+q.length)) + '</mark>' + esc(t.slice(i+q.length));
+  }
+
+  var tab = 'world', q = '', hide = false;
+  var learned = {};
+  try { var raw = localStorage.getItem('sk-learned'); if (raw) JSON.parse(raw).forEach(function(id){ learned[id] = true; }); } catch(e){}
+  function saveLearned(){ try { localStorage.setItem('sk-learned', JSON.stringify(Object.keys(learned))); } catch(e){} }
+
+  var quiz = { scope:'all', score:0, total:0, q:null, answered:false, picked:-1 };
+
+  function cardHTML(g, eyebrow){
+    var items = g.items.map(function(t,i){
+      return '<li><span class="n">'+(i+1)+'</span><button type="button" class="place">'+hl(t,q)+'</button></li>';
+    }).join('');
+    var extra = '';
+    if (g.extra && g.extra.length){
+      extra = '<div class="extra"><span class="extra-label">'+esc(g.extraLabel || 'තවත් ස්ථාන')+'</span><ul class="chips">' +
+        g.extra.map(function(t){ return '<li><button type="button" class="place">'+hl(t,q)+'</button></li>'; }).join('') + '</ul></div>';
+    }
+    var note = g.note ? '<div class="mnemonic"><span class="mn-label">කෙටි ක්‍රමය</span><p>'+hl(g.note,q)+'</p></div>' : '';
+    var done = learned[g.id] ? ' done' : '';
+    return '<article class="card'+done+'">' +
+      '<div class="card-head"><div>' + (eyebrow ? '<p class="eyebrow">'+esc(eyebrow)+'</p>' : '') + '<h3>'+hl(g.title,q)+'</h3></div>' +
+      '<label class="learn"><input type="checkbox" data-g="'+g.id+'"'+(learned[g.id]?' checked':'')+'> මතකයි</label></div>' +
+      '<ul class="list">'+items+'</ul>' + extra + note + mapHTML(MAPOF[g.id]) + '</article>';
+  }
+
+  function tabHTML(t){
+    var d = DATA[t];
+    var chips = d.sections.map(function(s){ return '<button type="button" class="jump" data-sec="'+s.id+'">'+esc(s.title)+'</button>'; }).join('');
+    var secs = d.sections.map(function(s){
+      var cnt = s.groups.reduce(function(a,g){ return a + placesOf(g).length; }, 0);
+      return '<section class="sec" id="sec-'+s.id+'"><div class="sec-head"><h2>'+esc(s.title)+'</h2><span class="kinds">'+esc(s.kinds)+(s.gallery ? ' · සිතියම් '+s.gallery.length : ' · ස්ථාන '+cnt)+'</span></div>' +
+        '<div class="grid">'+(s.gallery ? s.gallery.map(figHTML).join('') : s.groups.map(function(g){ return cardHTML(g,''); }).join(''))+'</div></section>';
+    }).join('');
+    return '<div class="jumps">'+chips+'</div>'+secs;
+  }
+
+  function resultsHTML(){
+    var ql = q.toLowerCase();
+    var hits = GROUPS.filter(function(g){
+      return [g.title, g.note || ''].concat(placesOf(g)).some(function(x){ return x.toLowerCase().indexOf(ql) >= 0; });
+    });
+    if (!hits.length) return '<p class="empty">“'+esc(q)+'” සඳහා ප්‍රතිඵල නැත. වෙනත් වචනයක් උත්සාහ කරන්න.</p>';
+    return '<section class="sec"><div class="sec-head"><h2>සෙවුම් ප්‍රතිඵල</h2><span class="kinds">කණ්ඩායම් '+hits.length+'</span></div><div class="grid">' +
+      hits.map(function(g){ return cardHTML(g, DATA[g.tab].title+' · '+g.secTitle); }).join('') + '</div></section>';
+  }
+
+  function nextQ(){
+    var pool = GROUPS.filter(function(g){ return quiz.scope === 'all' || g.tab === quiz.scope; });
+    var g = pick(pool);
+    var place = pick(placesOf(g));
+    var others = shuffle(pool.filter(function(x){ return x.id !== g.id; })).slice(0,3);
+    quiz.q = { place:place, g:g, opts:shuffle([g].concat(others)) };
+    quiz.answered = false; quiz.picked = -1;
+  }
+
+  function quizHTML(){
+    if (!quiz.q) nextQ();
+    var Q = quiz.q;
+    var scopes = [['all','සියල්ල'],['world','ලෝක සිතියම'],['lanka','ලංකා සිතියම']];
+    var seg = scopes.map(function(s){ return '<button type="button" class="btn" data-scope="'+s[0]+'" aria-pressed="'+(quiz.scope===s[0])+'">'+s[1]+'</button>'; }).join('');
+    var opts = Q.opts.map(function(o,i){
+      var cls = 'opt', mark = '';
+      if (quiz.answered){
+        if (o.id === Q.g.id){ cls += ' ok'; mark = '✓ '; }
+        else if (i === quiz.picked){ cls += ' no'; mark = '✗ '; }
+      }
+      return '<button type="button" class="'+cls+'" data-opt="'+i+'"'+(quiz.answered?' disabled':'')+'><span class="lbl">'+mark+esc(o.title)+'</span><span class="sub">'+esc(DATA[o.tab].title+' · '+o.secTitle)+'</span></button>';
+    }).join('');
+    var fb = '';
+    if (quiz.answered){
+      var right = Q.opts[quiz.picked].id === Q.g.id;
+      fb = '<div class="fb" role="status"><strong>'+(right ? 'නිවැරදියි' : 'වැරදියි. නිවැරදි පිළිතුර: '+esc(Q.g.title))+'</strong>' +
+        '<p class="full">'+esc(placesOf(Q.g).join(' · '))+'</p>' +
+        (Q.g.note ? '<div class="mnemonic"><span class="mn-label">කෙටි ක්‍රමය</span><p>'+esc(Q.g.note)+'</p></div>' : '') +
+        '<div class="actions"><button type="button" class="btn" id="next">ඊළඟ ප්‍රශ්නය</button></div></div>';
+    }
+    return '<div class="quiz"><div class="scopes">'+seg+'</div>' +
+      '<div class="score"><span>නිවැරදි '+quiz.score+' / '+quiz.total+'</span><button type="button" class="btn" id="reset">නැවත ආරම්භ කරන්න</button></div>' +
+      '<div class="q-card"><p class="q-prompt">මෙම ස්ථානය අයත් වන්නේ කුමන කණ්ඩායමටද?</p><p class="q-place">'+esc(Q.place)+'</p><div class="opts">'+opts+'</div>'+fb+'</div></div>';
+  }
+
+  function updateProgress(){
+    var n = GROUPS.filter(function(g){ return learned[g.id]; }).length;
+    $('#pcount').textContent = n + ' / ' + GROUPS.length;
+    $('#meter-fill').style.width = (GROUPS.length ? Math.round(100*n/GROUPS.length) : 0) + '%';
+  }
+
+  function render(){
+    TABS.forEach(function(t){
+      var a = $('#t-'+t);
+      if (t === tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    var app = $('#app');
+    if (q) app.innerHTML = resultsHTML();
+    else if (tab === 'quiz') app.innerHTML = quizHTML();
+    else app.innerHTML = tabHTML(tab);
+    var cards = !(tab === 'quiz' && !q);
+    app.classList.toggle('hide', hide && cards);
+    $('#hide-toggle').hidden = !cards;
+    $('#hint').hidden = !(hide && cards);
+    $('#clear').hidden = !q;
+    updateProgress();
+  }
+
+  function route(){
+    var h = location.hash.slice(1);
+    var next = TABS.indexOf(h) >= 0 ? h : 'world';
+    var changed = next !== tab;
+    tab = next;
+    render();
+    if (changed){
+      var hh = $('.hero').offsetHeight;
+      if (window.scrollY > hh) window.scrollTo(0, hh);
+    }
+  }
+  window.addEventListener('hashchange', route);
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    var mb = t.closest('.map-btn');
+    if (mb){
+      if (hide && !mb.classList.contains('show')){ mb.classList.add('show'); return; }
+      openLB(mb); return;
+    }
+    var place = t.closest('.place');
+    if (place && hide){ place.classList.toggle('show'); return; }
+    var jump = t.closest('.jump');
+    if (jump){
+      var el = document.getElementById('sec-'+jump.getAttribute('data-sec'));
+      if (el){ var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'}); }
+      return;
+    }
+    if (t.closest('#hide-toggle')){
+      hide = !hide;
+      $('#hide-toggle').setAttribute('aria-pressed', String(hide));
+      render(); return;
+    }
+    if (t.closest('#clear')){ q = ''; $('#q').value = ''; render(); return; }
+    var sc = t.closest('[data-scope]');
+    if (sc){ quiz.scope = sc.getAttribute('data-scope'); quiz.score = 0; quiz.total = 0; quiz.q = null; render(); return; }
+    var opt = t.closest('[data-opt]');
+    if (opt && !quiz.answered){
+      quiz.picked = parseInt(opt.getAttribute('data-opt'), 10);
+      quiz.answered = true; quiz.total++;
+      if (quiz.q.opts[quiz.picked].id === quiz.q.g.id) quiz.score++;
+      render();
+      var nb = $('#next'); if (nb) nb.focus();
+      return;
+    }
+    if (t.closest('#next')){ nextQ(); render(); return; }
+    if (t.closest('#reset')){ quiz.score = 0; quiz.total = 0; quiz.q = null; render(); return; }
+  });
+
+  document.addEventListener('change', function(e){
+    var c = e.target.closest('.learn input');
+    if (!c) return;
+    var id = c.getAttribute('data-g');
+    if (c.checked) learned[id] = true; else delete learned[id];
+    var card = c.closest('.card'); if (card) card.classList.toggle('done', c.checked);
+    saveLearned(); updateProgress();
+  });
+
+  $('#q').addEventListener('input', function(e){ q = e.target.value.trim(); render(); });
+  $('#q').addEventListener('keydown', function(e){ if (e.key === 'Escape'){ q = ''; e.target.value = ''; render(); } });
+
+  var places = GROUPS.reduce(function(a,g){ return a + placesOf(g).length; }, 0);
+  var notes = GROUPS.filter(function(g){ return g.note; }).length;
+  $('#meta').textContent = 'ස්ථාන ' + places + ' · කණ්ඩායම් ' + GROUPS.length + ' · කෙටි ක්‍රම ' + notes;
+
+  route();
+})();
+</script>
+
+</body></html>
